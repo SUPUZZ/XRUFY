@@ -34,7 +34,7 @@ export function Header({ locale = "en", labels = ["Home", "Product", "Blog", "Su
 
         <nav
           className="hidden items-center gap-1 lg:flex"
-          aria-label={labels[5]}
+          aria-label={labels[6]}
         >
           {mainNav.map((item, index) => (
             <Link
@@ -59,7 +59,7 @@ export function Header({ locale = "en", labels = ["Home", "Product", "Blog", "Su
             rel="noopener noreferrer"
             className="rounded-full bg-[#e85d04] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#c94f03]"
           >
-            {labels[4]}
+            {labels[5]}
           </a>
         </div>
 
@@ -69,7 +69,7 @@ export function Header({ locale = "en", labels = ["Home", "Product", "Blog", "Su
           className="flex size-11 shrink-0 flex-col items-center justify-center gap-1.5 rounded-lg border border-stone-200 bg-white/90 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? labels[6] : labels[7]}
+          aria-label={open ? labels[7] : labels[8]}
           onClick={() => setOpen((v) => !v)}
         >
           <span
@@ -88,7 +88,7 @@ export function Header({ locale = "en", labels = ["Home", "Product", "Blog", "Su
         id="mobile-menu"
         className={`border-t border-stone-200 bg-[#f7f7f5] px-4 py-4 lg:hidden ${open ? "block" : "hidden"}`}
       >
-        <nav aria-label={labels[5]}>
+        <nav aria-label={labels[6]}>
           <ul className="flex flex-col gap-1">
             {mainNav.map((item, index) => (
               <li key={item.href}>
@@ -112,7 +112,7 @@ export function Header({ locale = "en", labels = ["Home", "Product", "Blog", "Su
             className="mt-4 flex w-full items-center justify-center rounded-full bg-[#e85d04] px-5 py-3 text-sm font-semibold text-white"
             onClick={close}
           >
-            {labels[4]}
+            {labels[5]}
           </a>
         </nav>
       </div>

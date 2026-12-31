@@ -32,6 +32,12 @@ for (const locale of locales) {
     const url = `https://www.xrufy.com${localPath}`;
     assert(html.includes(`<html lang="${locale}"`), `${localPath}: HTML language`);
     assert(html.includes(`<link rel="canonical" href="${url}"`), `${localPath}: canonical`);
+    // Guard against nav label index drift: the header Amazon button must show the
+    // translated "shop on Amazon" text, never a nav item like "About".
+    if (locale !== "en") {
+      const dictionary = JSON.parse(fs.readFileSync(path.join(root, "src/lib/locales", `${locale}.json`), "utf8"));
+      assert(html.includes(`>${dictionary.nav[5]}`), `${localPath}: amazon nav label`);
+    }
     const alternates = html.match(/<link\b[^>]*rel="alternate"[^>]*>/g) ?? [];
     assert.equal(alternates.length, available.length + 1, `${localPath}: language links`);
     assert(alternates.some(tag => tag.includes('hrefLang="x-default"') && tag.includes(`href="https://www.xrufy.com${route}"`)), `${localPath}: default language`);
