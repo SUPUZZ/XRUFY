@@ -1,4 +1,4 @@
-import { AMAZON_PRODUCT_URL, GALLERY_IMAGES } from "@/lib/constants";
+import { GALLERY_IMAGES, PRODUCT_AGGREGATE_OFFER } from "@/lib/constants";
 import { getSiteUrl, HOME_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 
 /**
@@ -112,15 +112,8 @@ export function HomeJsonLd() {
         { "@type": "PropertyValue", name: "Includes", value: "Storage box, instruction manual; BPA-free plastic" },
       ],
       offers: {
-        "@type": "Offer",
+        ...PRODUCT_AGGREGATE_OFFER,
         "@id": `${siteUrl}/#offer`,
-        url: AMAZON_PRODUCT_URL,
-        availability: "https://schema.org/InStock",
-        priceCurrency: "USD",
-        eligibleRegion: [
-          { "@type": "Country", name: "US" },
-          { "@type": "Country", name: "CA" },
-        ],
         seller: {
           "@type": "Organization",
           name: "Amazon.com",

@@ -28,3 +28,25 @@ export const GALLERY_IMAGES = [
     caption: "Everything included",
   },
 ] as const;
+
+/**
+ * AggregateOffer for the three set variants (Google's recommended shape for
+ * multi-variant products). Prices snapshot from Amazon US on 2026-12-31:
+ * L1 52 pcs $23.00 (B0GYFWF31L), L2 80 pcs $36.99 (B0GY56TWCT), L3 122 pcs $56.99
+ * (B0GDLQ79BF). Refresh lowPrice/highPrice/priceValidUntil when prices change —
+ * Rich Results Test reports an error if price fields are missing or stale.
+ */
+export const PRODUCT_AGGREGATE_OFFER = {
+  "@type": "AggregateOffer",
+  lowPrice: "23.00",
+  highPrice: "56.99",
+  priceCurrency: "USD",
+  offerCount: 3,
+  priceValidUntil: "2027-03-31",
+  availability: "https://schema.org/InStock",
+  url: AMAZON_PRODUCT_URL,
+  eligibleRegion: [
+    { "@type": "Country", name: "US" },
+    { "@type": "Country", name: "CA" },
+  ],
+} as const;

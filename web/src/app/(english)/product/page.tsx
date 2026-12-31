@@ -7,7 +7,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { faqItems, faqSchemaItems } from "@/lib/faq";
-import { AMAZON_PRODUCT_URL, GALLERY_IMAGES } from "@/lib/constants";
+import { AMAZON_PRODUCT_URL, GALLERY_IMAGES, PRODUCT_AGGREGATE_OFFER } from "@/lib/constants";
 import { languageAlternates } from "@/lib/localization";
 import { getSiteUrl } from "@/lib/seo";
 
@@ -67,16 +67,7 @@ const productSchema = {
         { "@type": "PropertyValue", name: "Recommended age", value: "Ages 3–8" },
         { "@type": "PropertyValue", name: "Includes", value: "Interlocking pieces, storage box, instruction manual" },
       ],
-      offers: {
-        "@type": "Offer",
-        url: AMAZON_PRODUCT_URL,
-        availability: "https://schema.org/InStock",
-        priceCurrency: "USD",
-        eligibleRegion: [
-          { "@type": "Country", name: "US" },
-          { "@type": "Country", name: "CA" },
-        ],
-      },
+      offers: { ...PRODUCT_AGGREGATE_OFFER },
     },
   ],
 };

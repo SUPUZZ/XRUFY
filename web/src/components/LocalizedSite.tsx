@@ -7,7 +7,7 @@ import { BlogMarkdown } from "./BlogMarkdown";
 import { LocalizedBlogList } from "./LocalizedBlogList";
 import { NewsletterForm } from "./forms/NewsletterForm";
 import { SupportContactForm } from "./forms/SupportContactForm";
-import { AMAZON_PRODUCT_URL, BRAND_EMAIL, GALLERY_IMAGES } from "@/lib/constants";
+import { AMAZON_PRODUCT_URL, BRAND_EMAIL, GALLERY_IMAGES, PRODUCT_AGGREGATE_OFFER } from "@/lib/constants";
 import { languageAlternates, localePath, ogLocales } from "@/lib/localization";
 import { getDictionary, translatedSlugs, type TranslatedLocale } from "@/lib/translations";
 
@@ -71,11 +71,11 @@ export function LocalizedSite({ locale, path }: { locale: TranslatedLocale; path
       contactPoint: { "@type": "ContactPoint", contactType: "Customer Support", email: BRAND_EMAIL, availableLanguage: ["English"] } },
     { "@type": "WebSite", "@id": "https://www.xrufy.com/#website", name: "XRUFY", url: "https://www.xrufy.com", inLanguage: locale,
       publisher: { "@id": "https://www.xrufy.com/#organization" } },
-    ...(path === "/" ? [
-      { "@type": "ImageObject", "@id": "https://www.xrufy.com/#primaryimage", url: `https://www.xrufy.com${postCovers[0]}`, caption: d.home.alt },
+    ...(path === "/" || path === "/product/" ? [
+      { "@type": "ImageObject", "@id": "https://www.xrufy.com/#primaryimage", url: `https://www.xrufy.com${path === "/product/" ? GALLERY_IMAGES[0].src : postCovers[0]}`, caption: d.home.alt },
       { "@type": "Product", "@id": "https://www.xrufy.com/#product", name: "XRUFY Interlocking Building Blocks",
         brand: { "@type": "Brand", name: "XRUFY" }, image: GALLERY_IMAGES.map(image => image.src),
-        offers: { "@type": "Offer", url: AMAZON_PRODUCT_URL, availability: "https://schema.org/InStock", priceCurrency: "USD" } },
+        offers: { ...PRODUCT_AGGREGATE_OFFER } },
     ] : []),
   ] };
   return <>
