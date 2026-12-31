@@ -48,8 +48,8 @@ export function Hero() {
           </div>
           <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-stone-200/80 pt-8 sm:max-w-md">
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wide text-stone-500">Pieces</dt>
-              <dd className="font-[family-name:var(--font-outfit)] text-2xl font-bold text-stone-900">100+</dd>
+              <dt className="text-xs font-medium uppercase tracking-wide text-stone-500">Set sizes</dt>
+              <dd className="font-[family-name:var(--font-outfit)] text-2xl font-bold text-stone-900">52–122</dd>
             </div>
             <div>
               <dt className="text-xs font-medium uppercase tracking-wide text-stone-500">Focus</dt>

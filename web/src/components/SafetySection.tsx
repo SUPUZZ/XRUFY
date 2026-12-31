@@ -23,7 +23,7 @@ const safetyFeatures = [
   },
   {
     title: "Supervised play guidance",
-    desc: "We recommend adult supervision, especially when figures and small accessories are in use. Our manual includes clear age-appropriate play suggestions.",
+    desc: "We recommend adult supervision, especially when small pieces are in use. Our manual includes clear age-appropriate play suggestions.",
   },
 ];
 

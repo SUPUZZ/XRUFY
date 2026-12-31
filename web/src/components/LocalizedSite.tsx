@@ -63,7 +63,10 @@ export function LocalizedSite({ locale, path }: { locale: TranslatedLocale; path
   // Localized pages previously shipped only a bare WebPage node, so the brand
   // and product entity links existed on the English homepage only.
   const siteGraph = { "@context": "https://schema.org", "@graph": [
-    { "@type": "Organization", "@id": "https://www.xrufy.com/#organization", name: "XRUFY", url: "https://www.xrufy.com",
+    { "@type": "Organization", "@id": "https://www.xrufy.com/#organization", name: "XRUFY",
+      legalName: "Maoming Hukang Technology Co., Ltd.",
+      address: { "@type": "PostalAddress", addressLocality: "Maoming", addressRegion: "Guangdong", addressCountry: "CN" },
+      url: "https://www.xrufy.com",
       logo: { "@type": "ImageObject", url: "https://www.xrufy.com/logo-512.png", width: 512, height: 512 }, email: BRAND_EMAIL,
       contactPoint: { "@type": "ContactPoint", contactType: "Customer Support", email: BRAND_EMAIL, availableLanguage: ["English"] } },
     { "@type": "WebSite", "@id": "https://www.xrufy.com/#website", name: "XRUFY", url: "https://www.xrufy.com", inLanguage: locale,
@@ -110,7 +113,7 @@ export function LocalizedSite({ locale, path }: { locale: TranslatedLocale; path
     <footer className="border-t border-stone-200 px-5 py-12"><div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-3">
       <div><Link href={link("/")} className="text-xl font-extrabold">XRUFY</Link><p className="mt-4 text-stone-600">{d.footer[0]}</p><a className="mt-4 block text-sm" href={`mailto:${BRAND_EMAIL}`}>{BRAND_EMAIL}</a></div>
       <nav aria-label={d.footer[1]}><h2 className="mb-4 font-bold">{d.footer[1]}</h2>{["/", "/blog/", "/support/", "/about/"].map((route, index) => <Link key={route} className="mb-2 block hover:underline" href={link(route)}>{d.nav[index]}</Link>)}</nav>
-      <nav aria-label={d.footer[3]}><h2 className="mb-4 font-bold">{d.footer[3]}</h2><Link className="mb-2 block" href={link("/privacy/")}>{d.footer[4]}</Link><Link className="mb-2 block" href={link("/terms/")}>{d.footer[5]}</Link><Link className="mb-2 block" href={`${link("/support/")}#newsletter`}>{d.footer[6]}</Link><p className="mt-6 text-sm text-stone-500">© {new Date().getFullYear()} XRUFY. {d.footer[7]}</p></nav>
+      <nav aria-label={d.footer[3]}><h2 className="mb-4 font-bold">{d.footer[3]}</h2><Link className="mb-2 block" href={link("/privacy/")}>{d.footer[4]}</Link><Link className="mb-2 block" href={link("/terms/")}>{d.footer[5]}</Link><Link className="mb-2 block" href={`${link("/support/")}#newsletter`}>{d.footer[6]}</Link><p className="mt-6 text-sm text-stone-500">© {new Date().getFullYear()} XRUFY (Maoming Hukang Technology Co., Ltd.). {d.footer[7]}</p></nav>
     </div></footer>
   </>;
 }

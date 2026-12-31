@@ -25,7 +25,14 @@ export function HomeJsonLd() {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       name: SITE_NAME,
+      legalName: "Maoming Hukang Technology Co., Ltd.",
       url: siteUrl,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Maoming",
+        addressRegion: "Guangdong",
+        addressCountry: "CN",
+      },
       description: HOME_DESCRIPTION,
       email: "xrufy_brand@163.com",
       logo: {
@@ -82,9 +89,9 @@ export function HomeJsonLd() {
     {
       "@type": "Product",
       "@id": `${siteUrl}/#product`,
-      name: "XRUFY Interlocking Building Blocks — 100+ Piece STEAM Set for Kids Ages 3–8",
+      name: "XRUFY Interlocking Farm Building Blocks — 52/80/122-Piece Sets for Kids Ages 3–8",
       description:
-        "XRUFY interlocking construction building blocks for preschoolers. Snap-together STEAM educational toy with storage bin, figures, and building guide. Ideal for open-ended play, fine motor skills, and early STEM learning for ages 3–8. Available on Amazon.com with shipping to the United States and Canada.",
+        "XRUFY interlocking farm building blocks for preschoolers. Snap-together STEAM sets in 52, 80 and 122 pieces for building barns, fences and animals. Ideal for open-ended play, fine motor skills, and early STEM learning for ages 3–8. Available on Amazon.com with shipping to the United States and Canada.",
       image: productImages,
       url: `${siteUrl}/`,
       brand: { "@type": "Brand", name: SITE_NAME },
@@ -100,9 +107,9 @@ export function HomeJsonLd() {
       material: "Plastic",
       additionalProperty: [
         { "@type": "PropertyValue", name: "Recommended age", value: "Ages 3–8" },
-        { "@type": "PropertyValue", name: "Piece count", value: "100+" },
+        { "@type": "PropertyValue", name: "Piece count", value: "52, 80 or 122 (L1/L2/L3 sets)" },
         { "@type": "PropertyValue", name: "Play type", value: "Open-ended, STEAM, interlocking construction" },
-        { "@type": "PropertyValue", name: "Includes", value: "Storage bin, figures, building guide" },
+        { "@type": "PropertyValue", name: "Includes", value: "Storage box, instruction manual; BPA-free plastic" },
       ],
       offers: {
         "@type": "Offer",

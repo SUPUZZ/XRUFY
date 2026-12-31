@@ -76,7 +76,7 @@ Each stage builds on the last. A child who spends regular time with open-ended c
 
 What looks like "just playing" is actually a sophisticated learning process. Every block placed, every tower rebuilt, every shared laugh with a parent is wiring the brain for future success—in school, in relationships, and in the confidence to try hard things.
 
-XRUFY's 100+ piece set is designed for exactly this kind of play: varied shapes that challenge the hands, bold colors that engage the eyes, and enough pieces for siblings or friends to build together. The skills will take care of themselves.
+XRUFY's building sets (52, 80 or 122 pieces) are designed for exactly this kind of play: varied shapes that challenge the hands, bold colors that engage the eyes, and enough pieces for siblings or friends to build together. The skills will take care of themselves.
 
 ---
 

@@ -120,7 +120,9 @@ export function Footer() {
               </Link>
             </li>
           </ul>
-          <p className="mt-6 text-xs text-stone-500">&copy; {new Date().getFullYear()} XRUFY. All rights reserved.</p>
+          <p className="mt-6 text-xs text-stone-500">
+            &copy; {new Date().getFullYear()} XRUFY, operated by Maoming Hukang Technology Co., Ltd. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

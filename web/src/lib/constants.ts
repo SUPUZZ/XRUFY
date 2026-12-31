@@ -14,12 +14,12 @@ export const HERO_FEATURE_IMAGE = {
 export const GALLERY_IMAGES = [
   {
     src: "https://m.media-amazon.com/images/I/71i2MLp1juL._AC_SL1500_.jpg",
-    alt: "XRUFY interlocking building blocks for kids—100+ piece STEAM construction set, colorful pieces and figures",
+    alt: "XRUFY interlocking building blocks for kids—farm-themed STEAM construction set with colorful pieces",
     caption: "Colorful builds",
   },
   {
     src: "https://m.media-amazon.com/images/I/71rEo25cklL._AC_SL1500_.jpg",
-    alt: "XRUFY construction toy—preschool educational interlocking blocks with pets and characters",
+    alt: "XRUFY construction toy—preschool educational interlocking blocks with farm animals and open-ended builds",
     caption: "Play & imagination",
   },
   {

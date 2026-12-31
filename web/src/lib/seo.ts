@@ -30,7 +30,7 @@ export const HOME_TITLE = "XRUFY Interlocking Building Blocks for Kids Ages 3–
 
 /** Meta description: benefit + proof + CTA, ~150–158 chars. */
 export const HOME_DESCRIPTION =
-  "XRUFY interlocking building blocks for ages 3–8: 100+ snap-together pieces, figures, storage bin and building guide. Shop the official set on Amazon.";
+  "XRUFY interlocking farm building blocks for ages 3–8: three set sizes (52, 80 & 122 pieces) with storage box and manual. Shop the official set on Amazon.";
 
 /** Kept short — Google ignores meta keywords; Bing treats them as a weak signal at best. */
 export const SEO_KEYWORDS = [

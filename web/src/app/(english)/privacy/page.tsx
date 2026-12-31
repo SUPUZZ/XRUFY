@@ -23,13 +23,13 @@ export default function PrivacyPage() {
           <h1 className="mt-6 font-[family-name:var(--font-outfit)] text-4xl font-extrabold tracking-tight text-stone-900">
             Privacy Policy
           </h1>
-          <p className="mt-2 text-sm text-stone-500">Last updated: April 3, 2026</p>
+          <p className="mt-2 text-sm text-stone-500">Last updated: December 31, 2026</p>
 
           <div className="mt-10 space-y-6 text-stone-600">
             <p>
-              This policy describes how XRUFY (“we,” “us”) treats information when you visit this website (the “Site”).
-              It is meant to support common compliance needs for a small brand site that primarily links out to Amazon
-              for purchases.
+              This policy describes how XRUFY, operated by Maoming Hukang Technology Co., Ltd. (广东茂名市护康科技有限公司)
+              (“we,” “us”), treats information when you visit this website (the “Site”). It is meant to support common
+              compliance needs for a small brand site that primarily links out to Amazon for purchases.
             </p>
 
             <h2 className="font-[family-name:var(--font-outfit)] text-xl font-bold text-stone-900">Information we collect</h2>

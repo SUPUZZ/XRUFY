@@ -34,7 +34,7 @@ export const faqItems: FaqItem[] = [
   },
   {
     q: "What comes in the XRUFY building block set?",
-    a: "The set includes 100+ interlocking construction pieces in multiple colors, toy figures, a full-color building guide, and a reusable storage bin — everything needed for open-ended STEAM play.",
+    a: "XRUFY comes in three farm-themed sets: 52 pieces (L1), 80 pieces (L2), and 122 pieces (L3). Each set includes colorful interlocking pieces, a full-color building manual, and storage, so kids can build barns, fences, animals and their own designs for open-ended STEAM play.",
   },
 ];
 
@@ -68,6 +68,6 @@ export const faqSchemaItems: { question: string; answer: string }[] = [
   {
     question: "What comes in the XRUFY building block set?",
     answer:
-      "The XRUFY set includes 100+ interlocking construction pieces in multiple colors, toy figures, a full-color building manual, and a reusable storage bin. Everything needed for open-ended STEAM play.",
+      "XRUFY comes in three farm-themed sets: 52 pieces (L1), 80 pieces (L2), and 122 pieces (L3). Each set includes colorful interlocking pieces, a full-color building manual, and storage for open-ended STEAM play.",
   },
 ];

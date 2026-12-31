@@ -23,7 +23,7 @@ export default function TermsPage() {
           <h1 className="mt-6 font-[family-name:var(--font-outfit)] text-4xl font-extrabold tracking-tight text-stone-900">
             Terms of Use
           </h1>
-          <p className="mt-2 text-sm text-stone-500">Last updated: April 3, 2026</p>
+          <p className="mt-2 text-sm text-stone-500">Last updated: December 31, 2026</p>
 
           <div className="mt-10 space-y-6 text-stone-600">
             <p>
@@ -33,8 +33,9 @@ export default function TermsPage() {
 
             <h2 className="font-[family-name:var(--font-outfit)] text-xl font-bold text-stone-900">Who we are</h2>
             <p>
-              The Site is operated by or on behalf of the XRUFY brand. Purchases are completed through third-party
-              retailers (for example, Amazon), not on this Site unless we state otherwise.
+              The Site is operated by <strong className="text-stone-800">Maoming Hukang Technology Co., Ltd.</strong>{" "}
+              (广东茂名市护康科技有限公司), the company behind the XRUFY brand. Purchases are completed through
+              third-party retailers (for example, Amazon), not on this Site unless we state otherwise.
             </p>
 
             <h2 className="font-[family-name:var(--font-outfit)] text-xl font-bold text-stone-900">Use of the Site</h2>
@@ -93,12 +94,13 @@ export default function TermsPage() {
 
             <h2 className="font-[family-name:var(--font-outfit)] text-xl font-bold text-stone-900">Governing law</h2>
             <p>
-              These Terms are governed by the laws of the State of Delaware, USA, without regard to conflict-of-law rules,
-              except where prohibited by your local law. Courts in Delaware (or the U.S. federal courts located there) have
-              exclusive jurisdiction for disputes, unless applicable law requires otherwise.
+              These Terms are governed by the laws of the People’s Republic of China, without regard to conflict-of-law
+              rules, except where prohibited by your local law. The courts at the operator’s registered place of business
+              have exclusive jurisdiction for disputes, unless applicable law requires otherwise.
             </p>
-            {/* Legal review TODO: confirm the governing-law jurisdiction (currently Delaware, USA)
-                with counsel and update the section above if the operating entity is registered elsewhere. */}
+            {/* Legal review TODO: governing law updated to the operator's jurisdiction (Maoming Hukang Technology
+                Co., Ltd., registered in Maoming, Guangdong, China) in December 2026. Have counsel confirm before
+                launch marketing spend. */}
             <h2 className="font-[family-name:var(--font-outfit)] text-xl font-bold text-stone-900">Changes</h2>
             <p>
               We may update these Terms. We will post the new date at the top. Continued use after changes means you accept

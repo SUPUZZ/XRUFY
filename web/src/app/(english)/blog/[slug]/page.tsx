@@ -184,8 +184,8 @@ export default async function BlogPostPage({ params }: Props) {
               The XRUFY building block set
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-stone-600">
-              Interlocking pieces that snap together sideways and upward, plus figures, a storage bin and a
-              building guide. For ages 3&ndash;8 &mdash; sold on Amazon.com with shipping across the US and Canada.
+              Interlocking farm pieces that snap together sideways and upward, in 52, 80 and 122-piece sets with
+              storage and a manual. For ages 3&ndash;8 &mdash; sold on Amazon.com with shipping across the US and Canada.
             </p>
             <a
               href={AMAZON_PRODUCT_URL}

@@ -41,7 +41,7 @@ Before adding a building toy to your cart, check these five things:
 2. **A manageable first build.** Think about whether your child can get started with a few pieces and a little help, rather than needing to finish a complicated model.
 3. **Ways to change the idea.** Can a seat turn into a bus stop, or a creature gain a longer tail? Rebuilding gives the toy somewhere to go next.
 4. **The family's available space.** Decide where building will happen and where loose pieces will go when dinner is ready.
-5. **What is actually included.** Check the selected version, figures, accessories, and instructions. Pictures of possible builds do not always show the contents of every option.
+5. **What is actually included.** Check the selected set size and the included pieces, storage, and instructions. Pictures of possible builds do not always show the contents of every option.
 
 XRUFY is intended for ages 3 and up and contains small parts. **WARNING: CHOKING HAZARD—Small parts. Not for children under 3 years.** Supervise young builders and keep pieces away from younger children. The [U.S. Consumer Product Safety Commission's toy guidance](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Toys) also emphasizes choosing age-appropriate toys and keeping small parts away from children under 3.
 

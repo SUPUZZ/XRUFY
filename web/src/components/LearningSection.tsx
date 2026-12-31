@@ -31,7 +31,7 @@ const checklist = [
 
 const stats = [
   { value: "3+", label: "Recommended age" },
-  { value: "100+", label: "Pieces per set" },
+  { value: "52–122", label: "Pieces per set" },
   { value: "∞", label: "Ways to combine" },
   { value: "6", label: "Key skills developed" },
 ];

@@ -53,6 +53,11 @@ export default function AboutPage() {
               XRUFY makes interlocking construction sets that feel satisfying to click together, forgiving when towers
               fall, and rich enough for siblings to share one table without running out of ideas.
             </p>
+            <p className="mt-4 text-base text-stone-600">
+              XRUFY is the preschool construction-toy brand of{" "}
+              <strong className="text-stone-800">Maoming Hukang Technology Co., Ltd.</strong>{" "}
+              (广东茂名市护康科技有限公司), based in Maoming, Guangdong, China.
+            </p>
           </div>
         </section>
 
@@ -95,7 +100,7 @@ export default function AboutPage() {
           </h2>
           <p className="mt-4 leading-relaxed text-stone-600">
             Always follow age grading and small-parts warnings on the box and listing. We are transparent about how XRUFY
-            should be used: supervised play for younger builders, especially when figures and small accessories are in the
+            should be used: supervised play for younger builders, especially when small pieces are in the
             mix.
           </p>
 
