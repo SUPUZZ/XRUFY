@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const locales = ["en", "zh-Hant", "es", "ja", "de", "pt", "fr"];
-const routes = ["/", "/blog/", "/about/", "/support/", "/privacy/", "/terms/",
+const routes = ["/", "/product/", "/blog/", "/about/", "/support/", "/privacy/", "/terms/",
   "/blog/multidimensional-building-blocks-preschoolers/", "/blog/fine-motor-skills-building-blocks/", "/blog/holiday-toy-gifts-preschoolers/"];
 // Retired slugs that must stay reachable through a static redirect page.
 const movedRoutes = { "/blog/cleanup-and-storage-tips/": "/blog/fine-motor-skills-building-blocks/" };
@@ -20,7 +20,7 @@ assert.equal((sitemap.match(/<loc>/g) ?? []).length, locales.length * routes.len
 for (const locale of locales) {
   if (locale !== "en") {
     const dictionary = JSON.parse(fs.readFileSync(path.join(root, "src/lib/locales", `${locale}.json`), "utf8"));
-    assert.equal(dictionary.nav.length, 8);
+    assert.equal(dictionary.nav.length, 9);
     assert.equal(dictionary.forms.length, 26);
     assert.equal(dictionary.posts.length, 3);
     assert.equal(dictionary.home.sections.length, 7);

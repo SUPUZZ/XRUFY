@@ -18,7 +18,7 @@ function contentFor(locale: TranslatedLocale, path: string) {
   const index = translatedSlugs.findIndex(slug => path === `/blog/${slug}/`);
   if (index >= 0) return { ...d.posts[index], index, article: true };
   if (path === "/") return { title: d.home.title, description: d.home.description, body: "", index: -1, article: false };
-  if (path === "/blog/") return { title: `XRUFY · ${d.nav[1]}`, description: d.posts[0].description, body: "", index: -1, article: false };
+  if (path === "/blog/") return { title: `XRUFY · ${d.nav[2]}`, description: d.posts[0].description, body: "", index: -1, article: false };
   const page = d.pages[path.slice(1, -1) as keyof typeof d.pages];
   return { ...page, index: -1, article: false };
 }
@@ -45,7 +45,7 @@ export function LocalizedSite({ locale, path }: { locale: TranslatedLocale; path
   const d = getDictionary(locale), page = contentFor(locale, path);
   const link = (route: string) => localePath(locale, route);
   const posts = d.posts.map((post, index) => ({ ...post, slug: translatedSlugs[index], cover: postCovers[index], date: postDates[index] })).sort((a, b) => b.date.localeCompare(a.date));
-  const shop = <a href={AMAZON_PRODUCT_URL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex rounded-full bg-[#e85d04] px-6 py-3 font-semibold text-white hover:bg-[#c94f03]">{d.nav[4]} ↗</a>;
+  const shop = <a href={AMAZON_PRODUCT_URL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex rounded-full bg-[#e85d04] px-6 py-3 font-semibold text-white hover:bg-[#c94f03]">{d.nav[5]} ↗</a>;
   const date = postDates[page.index] ?? "2026-09-21";
   const url = `https://www.xrufy.com${link(path)}`;
   const schema = page.article ? {
@@ -57,7 +57,7 @@ export function LocalizedSite({ locale, path }: { locale: TranslatedLocale; path
   } : { "@context": "https://schema.org", "@type": "WebPage", name: page.title, description: page.description, inLanguage: locale, url, isPartOf: { "@id": "https://www.xrufy.com/#website" } };
   const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: d.nav[0], item: `https://www.xrufy.com${link("/")}` },
-    ...(page.article ? [{ "@type": "ListItem", position: 2, name: d.nav[1], item: `https://www.xrufy.com${link("/blog/")}` }] : []),
+    ...(page.article ? [{ "@type": "ListItem", position: 2, name: d.nav[2], item: `https://www.xrufy.com${link("/blog/")}` }] : []),
     ...(path !== "/" ? [{ "@type": "ListItem", position: page.article ? 3 : 2, name: page.title, item: url }] : []),
   ] };
   // Localized pages previously shipped only a bare WebPage node, so the brand
@@ -96,7 +96,7 @@ export function LocalizedSite({ locale, path }: { locale: TranslatedLocale; path
             {id === "discover" && shop}
           </div>
         </section>)}
-        <section className="mx-auto max-w-5xl px-5 py-14"><h2 className="mb-6 text-3xl font-bold">{d.nav[1]}</h2><LocalizedBlogList posts={posts} locale={locale} search={d.search} noResults={d.noResults} read={d.read} /></section>
+        <section className="mx-auto max-w-5xl px-5 py-14"><h2 className="mb-6 text-3xl font-bold">{d.nav[2]}</h2><LocalizedBlogList posts={posts} locale={locale} search={d.search} noResults={d.noResults} read={d.read} /></section>
       </> : <article className="mx-auto max-w-3xl px-5 py-12 sm:py-16">
         <Link href={link(page.article ? "/blog/" : "/")} className="font-semibold text-orange-700">← {page.article ? d.back : d.nav[0]}</Link>
         {page.article && <Image src={postCovers[page.index]} alt={"coverAlt" in page ? page.coverAlt ?? page.title : page.title} width={1200} height={630} priority className="mt-8 w-full rounded-2xl border border-stone-200" />}
@@ -107,12 +107,12 @@ export function LocalizedSite({ locale, path }: { locale: TranslatedLocale; path
         <div id={path === "/support/" ? "faq" : undefined} className="mt-10"><BlogMarkdown content={localizeLinks(page.body, locale)} /></div>
         {path === "/blog/" && <LocalizedBlogList posts={posts} locale={locale} search={d.search} noResults={d.noResults} read={d.read} />}
         {path === "/support/" && <><section id="contact" className="mt-10 rounded-2xl border border-stone-200 bg-white p-6"><h2 className="mb-6 text-2xl font-bold">{d.forms[0]}</h2><Suspense fallback={<p>{d.forms[9]}</p>}><SupportContactForm labels={d.forms} /></Suspense></section><section id="newsletter" className="mt-10"><h2 className="mb-6 text-2xl font-bold">{d.footer[6]}</h2><NewsletterForm labels={d.forms} /></section></>}
-        {page.article && shop}
+        {(page.article || path === "/product/") && shop}
       </article>}
     </main>
     <footer className="border-t border-stone-200 px-5 py-12"><div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-3">
       <div><Link href={link("/")} className="text-xl font-extrabold">XRUFY</Link><p className="mt-4 text-stone-600">{d.footer[0]}</p><a className="mt-4 block text-sm" href={`mailto:${BRAND_EMAIL}`}>{BRAND_EMAIL}</a></div>
-      <nav aria-label={d.footer[1]}><h2 className="mb-4 font-bold">{d.footer[1]}</h2>{["/", "/blog/", "/support/", "/about/"].map((route, index) => <Link key={route} className="mb-2 block hover:underline" href={link(route)}>{d.nav[index]}</Link>)}</nav>
+      <nav aria-label={d.footer[1]}><h2 className="mb-4 font-bold">{d.footer[1]}</h2>{["/", "/product/", "/blog/", "/support/", "/about/"].map((route, index) => <Link key={route} className="mb-2 block hover:underline" href={link(route)}>{d.nav[index]}</Link>)}</nav>
       <nav aria-label={d.footer[3]}><h2 className="mb-4 font-bold">{d.footer[3]}</h2><Link className="mb-2 block" href={link("/privacy/")}>{d.footer[4]}</Link><Link className="mb-2 block" href={link("/terms/")}>{d.footer[5]}</Link><Link className="mb-2 block" href={`${link("/support/")}#newsletter`}>{d.footer[6]}</Link><p className="mt-6 text-sm text-stone-500">© {new Date().getFullYear()} XRUFY (Maoming Hukang Technology Co., Ltd.). {d.footer[7]}</p></nav>
     </div></footer>
   </>;

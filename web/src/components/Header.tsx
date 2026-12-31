@@ -10,12 +10,13 @@ import { AMAZON_PRODUCT_URL } from "@/lib/constants";
 /** Top bar = site-wide routes only. In-page jumps stay in the footer / hero CTAs — not here. */
 const mainNav = [
   { href: "/", label: "Home", match: (p: string) => p === "/" },
+  { href: "/product", label: "Product", match: (p: string) => p.startsWith("/product") },
   { href: "/blog", label: "Blog", match: (p: string) => p.startsWith("/blog") },
   { href: "/support", label: "Support", match: (p: string) => p.startsWith("/support") },
   { href: "/about", label: "About", match: (p: string) => p === "/about" },
 ] as const;
 
-export function Header({ locale = "en", labels = ["Home", "Blog", "Support", "About", "Shop on Amazon", "Main menu", "Close menu", "Open menu"] }: { locale?: Locale; labels?: string[] }) {
+export function Header({ locale = "en", labels = ["Home", "Product", "Blog", "Support", "About", "Shop on Amazon", "Main menu", "Close menu", "Open menu"] }: { locale?: Locale; labels?: string[] }) {
   const [open, setOpen] = useState(false);
   const pathname = routeWithoutLocale(usePathname()).replace(/\/$/, "") || "/";
   const close = () => setOpen(false);

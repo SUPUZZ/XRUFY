@@ -5,7 +5,7 @@ export const translatedSlugs = ["multidimensional-building-blocks-preschoolers",
 export const legacyBlogSlugRedirects: Record<string, string> = {
   "cleanup-and-storage-tips": "fine-motor-skills-building-blocks",
 };
-export const translatedPaths = ["/", "/blog/", "/about/", "/support/", "/privacy/", "/terms/", ...translatedSlugs.map(slug => `/blog/${slug}/`)];
+export const translatedPaths = ["/", "/product/", "/blog/", "/about/", "/support/", "/privacy/", "/terms/", ...translatedSlugs.map(slug => `/blog/${slug}/`)];
 export const legacyTranslatedPaths = Object.keys(legacyBlogSlugRedirects).map(slug => `/blog/${slug}/`);
 export function availableLocales(pathname: string): readonly Locale[] {
   return translatedPaths.includes(routeWithoutLocale(pathname)) ? locales : ["en"];
