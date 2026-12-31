@@ -29,14 +29,14 @@ for (const locale of locales) {
     const available = englishOnlyRoutes.includes(route) ? ["en"] : locales;
     const localPath = localized(locale, route);
     const html = fs.readFileSync(path.join(output, localPath, "index.html"), "utf8");
-    const url = `https://xrufy.com${localPath}`;
+    const url = `https://www.xrufy.com${localPath}`;
     assert(html.includes(`<html lang="${locale}"`), `${localPath}: HTML language`);
     assert(html.includes(`<link rel="canonical" href="${url}"`), `${localPath}: canonical`);
     const alternates = html.match(/<link\b[^>]*rel="alternate"[^>]*>/g) ?? [];
     assert.equal(alternates.length, available.length + 1, `${localPath}: language links`);
-    assert(alternates.some(tag => tag.includes('hrefLang="x-default"') && tag.includes(`href="https://xrufy.com${route}"`)), `${localPath}: default language`);
+    assert(alternates.some(tag => tag.includes('hrefLang="x-default"') && tag.includes(`href="https://www.xrufy.com${route}"`)), `${localPath}: default language`);
     for (const target of available) {
-      assert(alternates.some(tag => tag.includes(`hrefLang="${target}"`) && tag.includes(`href="https://xrufy.com${localized(target, route)}"`)), `${localPath}: reciprocal ${target}`);
+      assert(alternates.some(tag => tag.includes(`hrefLang="${target}"`) && tag.includes(`href="https://www.xrufy.com${localized(target, route)}"`)), `${localPath}: reciprocal ${target}`);
     }
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `${localPath}: heading`);
     if (available.length === 1) {
@@ -77,9 +77,9 @@ for (const [from, to] of Object.entries(movedRoutes)) {
     const fromPath = localized(locale, from), toPath = localized(locale, to);
     const html = fs.readFileSync(path.join(output, fromPath, "index.html"), "utf8");
     assert(html.includes(`http-equiv="refresh" content="0; url=${toPath}"`), `${fromPath}: meta refresh to ${toPath}`);
-    assert(html.includes(`<link rel="canonical" href="https://xrufy.com${toPath}"`), `${fromPath}: canonical points to new slug`);
+    assert(html.includes(`<link rel="canonical" href="https://www.xrufy.com${toPath}"`), `${fromPath}: canonical points to new slug`);
     assert(html.includes('name="robots" content="noindex'), `${fromPath}: redirect page is noindex`);
-    assert(!sitemap.includes(`https://xrufy.com${fromPath}<`), `${fromPath}: old slug must not be in the sitemap`);
+    assert(!sitemap.includes(`https://www.xrufy.com${fromPath}<`), `${fromPath}: old slug must not be in the sitemap`);
   }
 }
 console.log(`${locales.length * routes.length + englishOnlyRoutes.length} pages passed: languages, reciprocal SEO links, canonicals, internal links, article schema and sitemap.`);

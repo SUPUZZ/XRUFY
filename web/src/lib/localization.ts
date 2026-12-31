@@ -30,7 +30,7 @@ export function localePath(locale: Locale, pathname = "/") {
   return locale === "en" ? path : `/${locale}${path}`;
 }
 export function languageAlternates(pathname: string) {
-  const base = "https://xrufy.com";
+  const base = "https://www.xrufy.com";
   return Object.fromEntries([
     ...availableLocales(pathname).map(locale => [locale, base + localePath(locale, pathname)]),
     ["x-default", base + localePath("en", pathname)],

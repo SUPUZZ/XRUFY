@@ -24,7 +24,7 @@ function contentFor(locale: TranslatedLocale, path: string) {
 }
 export function localizedMetadata(locale: TranslatedLocale, path: string): Metadata {
   const page = contentFor(locale, path);
-  const url = `https://xrufy.com${localePath(locale, path)}`;
+  const url = `https://www.xrufy.com${localePath(locale, path)}`;
   const image = page.article ? postCovers[page.index] : postCovers[0];
   const imageAlt = "coverAlt" in page ? page.coverAlt : page.title;
   return {
@@ -47,30 +47,30 @@ export function LocalizedSite({ locale, path }: { locale: TranslatedLocale; path
   const posts = d.posts.map((post, index) => ({ ...post, slug: translatedSlugs[index], cover: postCovers[index], date: postDates[index] })).sort((a, b) => b.date.localeCompare(a.date));
   const shop = <a href={AMAZON_PRODUCT_URL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex rounded-full bg-[#e85d04] px-6 py-3 font-semibold text-white hover:bg-[#c94f03]">{d.nav[4]} ↗</a>;
   const date = postDates[page.index] ?? "2026-09-21";
-  const url = `https://xrufy.com${link(path)}`;
+  const url = `https://www.xrufy.com${link(path)}`;
   const schema = page.article ? {
     "@context": "https://schema.org", "@type": "BlogPosting", headline: page.title,
     description: page.description, inLanguage: locale, url, mainEntityOfPage: url,
-    datePublished: date, dateModified: page.index === 2 ? date : "2026-09-21", author: { "@type": "Organization", name: "XRUFY", url: "https://xrufy.com" },
-    publisher: { "@type": "Organization", name: "XRUFY" }, image: `https://xrufy.com${postCovers[page.index]}`,
-    isPartOf: { "@id": "https://xrufy.com/#website" },
-  } : { "@context": "https://schema.org", "@type": "WebPage", name: page.title, description: page.description, inLanguage: locale, url, isPartOf: { "@id": "https://xrufy.com/#website" } };
+    datePublished: date, dateModified: page.index === 2 ? date : "2026-09-21", author: { "@type": "Organization", name: "XRUFY", url: "https://www.xrufy.com" },
+    publisher: { "@type": "Organization", name: "XRUFY" }, image: `https://www.xrufy.com${postCovers[page.index]}`,
+    isPartOf: { "@id": "https://www.xrufy.com/#website" },
+  } : { "@context": "https://schema.org", "@type": "WebPage", name: page.title, description: page.description, inLanguage: locale, url, isPartOf: { "@id": "https://www.xrufy.com/#website" } };
   const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-    { "@type": "ListItem", position: 1, name: d.nav[0], item: `https://xrufy.com${link("/")}` },
-    ...(page.article ? [{ "@type": "ListItem", position: 2, name: d.nav[1], item: `https://xrufy.com${link("/blog/")}` }] : []),
+    { "@type": "ListItem", position: 1, name: d.nav[0], item: `https://www.xrufy.com${link("/")}` },
+    ...(page.article ? [{ "@type": "ListItem", position: 2, name: d.nav[1], item: `https://www.xrufy.com${link("/blog/")}` }] : []),
     ...(path !== "/" ? [{ "@type": "ListItem", position: page.article ? 3 : 2, name: page.title, item: url }] : []),
   ] };
   // Localized pages previously shipped only a bare WebPage node, so the brand
   // and product entity links existed on the English homepage only.
   const siteGraph = { "@context": "https://schema.org", "@graph": [
-    { "@type": "Organization", "@id": "https://xrufy.com/#organization", name: "XRUFY", url: "https://xrufy.com",
-      logo: { "@type": "ImageObject", url: "https://xrufy.com/logo-512.png", width: 512, height: 512 }, email: BRAND_EMAIL,
+    { "@type": "Organization", "@id": "https://www.xrufy.com/#organization", name: "XRUFY", url: "https://www.xrufy.com",
+      logo: { "@type": "ImageObject", url: "https://www.xrufy.com/logo-512.png", width: 512, height: 512 }, email: BRAND_EMAIL,
       contactPoint: { "@type": "ContactPoint", contactType: "Customer Support", email: BRAND_EMAIL, availableLanguage: ["English"] } },
-    { "@type": "WebSite", "@id": "https://xrufy.com/#website", name: "XRUFY", url: "https://xrufy.com", inLanguage: locale,
-      publisher: { "@id": "https://xrufy.com/#organization" } },
+    { "@type": "WebSite", "@id": "https://www.xrufy.com/#website", name: "XRUFY", url: "https://www.xrufy.com", inLanguage: locale,
+      publisher: { "@id": "https://www.xrufy.com/#organization" } },
     ...(path === "/" ? [
-      { "@type": "ImageObject", "@id": "https://xrufy.com/#primaryimage", url: `https://xrufy.com${postCovers[0]}`, caption: d.home.alt },
-      { "@type": "Product", "@id": "https://xrufy.com/#product", name: "XRUFY Interlocking Building Blocks",
+      { "@type": "ImageObject", "@id": "https://www.xrufy.com/#primaryimage", url: `https://www.xrufy.com${postCovers[0]}`, caption: d.home.alt },
+      { "@type": "Product", "@id": "https://www.xrufy.com/#product", name: "XRUFY Interlocking Building Blocks",
         brand: { "@type": "Brand", name: "XRUFY" }, image: GALLERY_IMAGES.map(image => image.src),
         offers: { "@type": "Offer", url: AMAZON_PRODUCT_URL, availability: "https://schema.org/InStock", priceCurrency: "USD" } },
     ] : []),
