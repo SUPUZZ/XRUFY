@@ -1,6 +1,7 @@
 import { languageAlternates } from "@/lib/localization";
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { Footer } from "@/components/Footer";
@@ -12,8 +13,9 @@ import { faqItems, faqSchemaItems } from "@/lib/faq";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/support/", languages: languageAlternates("/support/") },
-  title: "Support",
-  description: "Message XRUFY, read quick answers, or optionally join the email list.",
+  title: { absolute: "Contact XRUFY | Support, FAQ & Email Updates" },
+  description:
+    "Message the XRUFY team, browse quick answers about ages, safety and where to buy our building blocks, or join the optional email list for play ideas.",
 };
 
 function FormFallback() {
@@ -28,6 +30,12 @@ export default function SupportPage() {
   return (
     <>
       <FaqJsonLd faqs={faqSchemaItems} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Support", href: "/support/" },
+        ]}
+      />
       <Header />
       <main className="flex-1">
         {/* 1. 轻量首屏：把人带到「留言」 */}

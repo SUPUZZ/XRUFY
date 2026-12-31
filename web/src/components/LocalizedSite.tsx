@@ -53,15 +53,32 @@ export function LocalizedSite({ locale, path }: { locale: TranslatedLocale; path
     description: page.description, inLanguage: locale, url, mainEntityOfPage: url,
     datePublished: date, dateModified: page.index === 2 ? date : "2026-09-21", author: { "@type": "Organization", name: "XRUFY", url: "https://xrufy.com" },
     publisher: { "@type": "Organization", name: "XRUFY" }, image: `https://xrufy.com${postCovers[page.index]}`,
-  } : { "@context": "https://schema.org", "@type": "WebPage", name: page.title, description: page.description, inLanguage: locale, url };
+    isPartOf: { "@id": "https://xrufy.com/#website" },
+  } : { "@context": "https://schema.org", "@type": "WebPage", name: page.title, description: page.description, inLanguage: locale, url, isPartOf: { "@id": "https://xrufy.com/#website" } };
   const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: d.nav[0], item: `https://xrufy.com${link("/")}` },
     ...(page.article ? [{ "@type": "ListItem", position: 2, name: d.nav[1], item: `https://xrufy.com${link("/blog/")}` }] : []),
     ...(path !== "/" ? [{ "@type": "ListItem", position: page.article ? 3 : 2, name: page.title, item: url }] : []),
   ] };
+  // Localized pages previously shipped only a bare WebPage node, so the brand
+  // and product entity links existed on the English homepage only.
+  const siteGraph = { "@context": "https://schema.org", "@graph": [
+    { "@type": "Organization", "@id": "https://xrufy.com/#organization", name: "XRUFY", url: "https://xrufy.com",
+      logo: { "@type": "ImageObject", url: "https://xrufy.com/logo-512.png", width: 512, height: 512 }, email: BRAND_EMAIL,
+      contactPoint: { "@type": "ContactPoint", contactType: "Customer Support", email: BRAND_EMAIL, availableLanguage: ["English"] } },
+    { "@type": "WebSite", "@id": "https://xrufy.com/#website", name: "XRUFY", url: "https://xrufy.com", inLanguage: locale,
+      publisher: { "@id": "https://xrufy.com/#organization" } },
+    ...(path === "/" ? [
+      { "@type": "ImageObject", "@id": "https://xrufy.com/#primaryimage", url: `https://xrufy.com${postCovers[0]}`, caption: d.home.alt },
+      { "@type": "Product", "@id": "https://xrufy.com/#product", name: "XRUFY Interlocking Building Blocks",
+        brand: { "@type": "Brand", name: "XRUFY" }, image: GALLERY_IMAGES.map(image => image.src),
+        offers: { "@type": "Offer", url: AMAZON_PRODUCT_URL, availability: "https://schema.org/InStock", priceCurrency: "USD" } },
+    ] : []),
+  ] };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph).replace(/</g, "\\u003c") }} />
     <Header locale={locale} labels={d.nav} />
     <main id="main" className="flex-1">
       {path === "/" ? <>

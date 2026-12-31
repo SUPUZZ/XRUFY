@@ -27,7 +27,10 @@ export function Footer() {
             </a>
           </p>
           <p className="mt-2 max-w-xs text-xs text-stone-400">
-            Preschool construction toys for families in the United States and Canada. Order on Amazon with fast, reliable shipping.
+            Preschool construction toys for families in the United States and Canada. Order on Amazon with fast, reliable shipping.{" "}
+            <a href="https://supuzz.com/" className="underline hover:text-[#e85d04]">
+              Sister brand: SUPUZZ
+            </a>
           </p>
         </div>
 

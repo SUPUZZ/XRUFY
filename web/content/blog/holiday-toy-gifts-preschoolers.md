@@ -97,7 +97,7 @@ If your family celebrates another December holiday—or simply enjoys winter pla
 
 XRUFY offers a way to explore building upward, sideways, and into three-dimensional forms. That can appeal to a child who wants a structure to become part of a story: a seat for two characters, a funny creature, or a small gathering place.
 
-If you are new to this style of toy, our guide to [multidimensional building blocks for preschoolers](/blog/multidimensional-building-blocks-preschoolers/) explains how the connections support different play ideas. For more ways to get started together, see our [hands-on building and fine motor practice ideas](/blog/cleanup-and-storage-tips/).
+If you are new to this style of toy, our guide to [multidimensional building blocks for preschoolers](/blog/multidimensional-building-blocks-preschoolers/) explains how the connections support different play ideas. For more ways to get started together, see our [hands-on building and fine motor practice ideas](/blog/fine-motor-skills-building-blocks/).
 
 This is a good category to consider when your child enjoys connecting, rearranging, and pretending. If their favorite activity is balancing loose blocks or building very large floor structures, use that preference to guide your choice instead.
 

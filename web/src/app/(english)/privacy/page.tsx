@@ -34,9 +34,10 @@ export default function PrivacyPage() {
 
             <h2 className="font-[family-name:var(--font-outfit)] text-xl font-bold text-stone-900">Information we collect</h2>
             <p>
-              <strong className="text-stone-800">Information you send us.</strong> If you email us or use a contact form
-              (if we add one later), we receive whatever you choose to provide (for example, name, email address, and
-              message content).
+              <strong className="text-stone-800">Information you send us.</strong> If you email us or use the
+              contact or feedback form on our Support page, we receive whatever you choose to provide (for example,
+              name, email address, and message content). If you join the optional email list, we store your email
+              address to send occasional play ideas and product updates.
             </p>
             <p>
               <strong className="text-stone-800">Automatic data.</strong> Like most sites, our hosting or analytics tools
@@ -69,9 +70,11 @@ export default function PrivacyPage() {
               control Amazon’s practices.
             </p>
             <p>
-              <strong className="text-stone-800">Hosting, fonts, analytics.</strong> We may use vendors (for example,
-              website hosting, Google Fonts, or analytics). Those vendors process data under their own policies and our
-              agreements with them.
+              <strong className="text-stone-800">Hosting, forms, analytics.</strong> This site is hosted on GitHub
+              Pages and fonts are served from our own domain. Contact, feedback and newsletter forms are processed by
+              our own form API (api.supuzz.cn), and page views are counted by the same first-party service. We may add
+              other vendors in future; those vendors process data under their own policies and our agreements with
+              them.
             </p>
 
             <h2 className="font-[family-name:var(--font-outfit)] text-xl font-bold text-stone-900">Retention</h2>

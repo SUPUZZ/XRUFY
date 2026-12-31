@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Outfit } from "next/font/google";
-import { GALLERY_IMAGES } from "@/lib/constants";
 import {
+  DEFAULT_OG_IMAGE,
   getSiteUrl,
   HOME_DESCRIPTION,
   HOME_TITLE,
@@ -32,7 +32,7 @@ const dmSans = DM_Sans({
 });
 
 const siteUrl = getSiteUrl();
-const defaultOgImage = GALLERY_IMAGES[0]?.src ?? `${siteUrl}/family-scene-north-american.webp`;
+const defaultOgImage = new URL(DEFAULT_OG_IMAGE.url, `${siteUrl}/`).toString();
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -56,14 +56,14 @@ export const baseMetadata: Metadata = {
     url: "/",
     siteName: SITE_NAME,
     title: HOME_TITLE,
-    description:
-      "XRUFY 100+ piece interlocking building blocks for preschoolers ages 3-8. STEAM educational toys with storage bin and figures — available on Amazon USA with fast shipping to the United States and Canada.",
+    description: HOME_DESCRIPTION,
     images: [
       {
         url: defaultOgImage,
-        width: 1500,
-        height: 1500,
-        alt: GALLERY_IMAGES[0]?.alt ?? `${SITE_NAME} STEAM building blocks for kids`,
+        width: DEFAULT_OG_IMAGE.width,
+        height: DEFAULT_OG_IMAGE.height,
+        alt: DEFAULT_OG_IMAGE.alt,
+        type: "image/jpeg",
       },
     ],
   },

@@ -28,6 +28,14 @@ export const faqItems: FaqItem[] = [
       </>
     ),
   },
+  {
+    q: "Are XRUFY blocks safe for toddlers?",
+    a: "XRUFY blocks are recommended for ages 3 and up because the set contains small parts. Do not give the pieces to children under 3. Inspect the pieces before each play session and supervise young builders.",
+  },
+  {
+    q: "What comes in the XRUFY building block set?",
+    a: "The set includes 100+ interlocking construction pieces in multiple colors, toy figures, a full-color building guide, and a reusable storage bin — everything needed for open-ended STEAM play.",
+  },
 ];
 
 /** Plain-text FAQ items for JSON-LD structured data (no JSX). Used by FAQPage schema. */

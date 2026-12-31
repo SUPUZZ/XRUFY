@@ -97,13 +97,8 @@ export default function TermsPage() {
               except where prohibited by your local law. Courts in Delaware (or the U.S. federal courts located there) have
               exclusive jurisdiction for disputes, unless applicable law requires otherwise.
             </p>
-            <p>
-              <em className="text-stone-500">
-                Note: Replace Delaware with your company’s actual state of formation if different, after review by your
-                attorney.
-              </em>
-            </p>
-
+            {/* Legal review TODO: confirm the governing-law jurisdiction (currently Delaware, USA)
+                with counsel and update the section above if the operating entity is registered elsewhere. */}
             <h2 className="font-[family-name:var(--font-outfit)] text-xl font-bold text-stone-900">Changes</h2>
             <p>
               We may update these Terms. We will post the new date at the top. Continued use after changes means you accept

@@ -1,7 +1,12 @@
 export const locales = ["en", "zh-Hant", "es", "ja", "de", "pt", "fr"] as const;
 export type Locale = typeof locales[number];
-export const translatedSlugs = ["multidimensional-building-blocks-preschoolers", "cleanup-and-storage-tips", "holiday-toy-gifts-preschoolers"] as const;
+export const translatedSlugs = ["multidimensional-building-blocks-preschoolers", "fine-motor-skills-building-blocks", "holiday-toy-gifts-preschoolers"] as const;
+/** Retired blog slugs → current slug. Old URLs stay reachable via static redirect pages. */
+export const legacyBlogSlugRedirects: Record<string, string> = {
+  "cleanup-and-storage-tips": "fine-motor-skills-building-blocks",
+};
 export const translatedPaths = ["/", "/blog/", "/about/", "/support/", "/privacy/", "/terms/", ...translatedSlugs.map(slug => `/blog/${slug}/`)];
+export const legacyTranslatedPaths = Object.keys(legacyBlogSlugRedirects).map(slug => `/blog/${slug}/`);
 export function availableLocales(pathname: string): readonly Locale[] {
   return translatedPaths.includes(routeWithoutLocale(pathname)) ? locales : ["en"];
 }

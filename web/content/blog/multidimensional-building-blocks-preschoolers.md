@@ -83,7 +83,7 @@ For a child new to interlocking blocks, the first satisfying moment may simply b
 - **Follow their story.** If the planned house becomes a creature, the play is still working.
 - **Pause when help is needed.** Hold a base steady or demonstrate a join, then let your child continue.
 
-These activities offer opportunities to practise aligning pieces, comparing shapes and making choices. They do not need to become a lesson or a race to finish. For more ideas, explore our article on [hands-on building and fine motor practice](/blog/cleanup-and-storage-tips/).
+These activities offer opportunities to practise aligning pieces, comparing shapes and making choices. They do not need to become a lesson or a race to finish. For more ideas, explore our article on [hands-on building and fine motor practice](/blog/fine-motor-skills-building-blocks/).
 
 ## Questions parents often ask
 

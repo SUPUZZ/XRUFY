@@ -8,8 +8,9 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { BlogJsonLd } from "@/components/seo/BlogJsonLd";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
+import { AMAZON_PRODUCT_URL } from "@/lib/constants";
 import { getSiteUrl } from "@/lib/seo";
-import { getAllPostSlugs, getPostBySlug } from "@/lib/blog";
+import { getAllPostSlugs, getAllPosts, getPostBySlug } from "@/lib/blog";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -77,6 +78,10 @@ export default async function BlogPostPage({ params }: Props) {
 
   const { meta, content } = post;
   const dateModified = meta.lastModified ?? meta.date;
+  // Internal links to sibling articles (the blog index alone was the only path between posts).
+  const related = getAllPosts()
+    .filter((item) => item.slug !== slug)
+    .slice(0, 2);
 
   return (
     <>
@@ -141,14 +146,55 @@ export default async function BlogPostPage({ params }: Props) {
             <BlogMarkdown content={content} />
           </div>
 
-          {/* Key Takeaways — GEO-friendly summary for AI engines */}
-          <aside className="mt-16 rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50/60 to-white p-6 sm:p-8">
-            <h2 className="font-[family-name:var(--font-outfit)] text-lg font-bold text-teal-800">
-              Key takeaways
+          {related.length > 0 && (
+            <aside
+              aria-labelledby="related-heading"
+              className="mt-16 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8"
+            >
+              <h2
+                id="related-heading"
+                className="font-[family-name:var(--font-outfit)] text-lg font-bold text-stone-900"
+              >
+                More from the XRUFY Journal
+              </h2>
+              <ul className="mt-4 divide-y divide-stone-200">
+                {related.map((item) => (
+                  <li key={item.slug} className="py-4 first:pt-0 last:pb-0">
+                    <Link
+                      href={`/blog/${item.slug}/`}
+                      className="font-semibold text-[#c94f03] underline-offset-2 hover:underline"
+                    >
+                      {item.title}
+                    </Link>
+                    <p className="mt-1 text-sm leading-relaxed text-stone-600">{item.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+
+          <aside
+            aria-labelledby="product-cta-heading"
+            className="mt-10 rounded-2xl border border-orange-200 bg-[#fffaf5] p-6 sm:p-8"
+          >
+            <h2
+              id="product-cta-heading"
+              className="font-[family-name:var(--font-outfit)] text-lg font-bold text-stone-900"
+            >
+              The XRUFY building block set
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-stone-600">
-              This article is part of the XRUFY Journal — practical play ideas for parents and caregivers of children ages 3&ndash;8. Share it with someone who could use a fresh play idea today.
+              Interlocking pieces that snap together sideways and upward, plus figures, a storage bin and a
+              building guide. For ages 3&ndash;8 &mdash; sold on Amazon.com with shipping across the US and Canada.
             </p>
+            <a
+              href={AMAZON_PRODUCT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex rounded-full bg-[#e85d04] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#c94f03]"
+            >
+              Shop on Amazon &nearr;
+            </a>
           </aside>
 
           <footer className="mt-10 rounded-2xl border border-stone-200 bg-[#f7f7f5] p-6 sm:p-8">

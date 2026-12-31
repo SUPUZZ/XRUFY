@@ -11,35 +11,35 @@ export function getSiteUrl(): string {
 
 export const SITE_NAME = "XRUFY";
 
-/** Google-style title: primary keyword + brand; keep under ~60 chars where possible */
-export const HOME_TITLE =
-  "XRUFY Building Blocks for Kids | STEAM Interlocking Toys Ages 3–8 | Amazon USA";
+/** Date of the latest content / metadata change (used for sitemap lastmod). */
+export const SITE_CONTENT_UPDATED = "2026-12-31";
 
-/** Meta description: benefits + intent (Amazon, preschool STEAM); ~150–160 chars ideal */
+/** 1200×630 social share card stored locally (no dependency on the Amazon image CDN). */
+export const DEFAULT_OG_IMAGE = {
+  url: "/og-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "XRUFY interlocking building blocks for kids ages 3–8",
+} as const;
+
+/**
+ * Google-style title: brand + primary keyword + age range, ≤ 60 chars so it is
+ * not truncated in the SERP (the previous 75-char title was cut off).
+ */
+export const HOME_TITLE = "XRUFY Interlocking Building Blocks for Kids Ages 3–8";
+
+/** Meta description: benefit + proof + CTA, ~150–158 chars. */
 export const HOME_DESCRIPTION =
-    "XRUFY interlocking construction blocks for preschoolers: 100+ STEAM pieces, figures, storage & guide. Snap-together educational toys for ages 3–8. Official site—buy on Amazon with fast USA & Canada shipping.";
+  "XRUFY interlocking building blocks for ages 3–8: 100+ snap-together pieces, figures, storage bin and building guide. Shop the official set on Amazon.";
 
+/** Kept short — Google ignores meta keywords; Bing treats them as a weak signal at best. */
 export const SEO_KEYWORDS = [
   "XRUFY",
   "interlocking building blocks",
+  "building blocks for kids",
   "construction toys for kids",
   "STEAM toys preschool",
   "educational toys ages 3-8",
-  "Amazon building blocks",
-  "preschool construction set",
-  "snap together blocks",
-  "STEM toys for preschoolers",
-  "building blocks for 3 year olds",
-  "building blocks for 4 year olds",
-  "building blocks for 5 year olds",
-  "kids construction toys USA",
-  "preschool STEAM toys Amazon",
   "open-ended play toys",
   "fine motor skills toys",
-  "creative building toys for kids",
-  "interlocking bricks for toddlers",
-  "educational building sets",
-  "toy building blocks with storage",
-  "preschool learning toys United States",
-  "best building toys for preschoolers",
 ] as const;

@@ -6,7 +6,9 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const locales = ["en", "zh-Hant", "es", "ja", "de", "pt", "fr"];
 const routes = ["/", "/blog/", "/about/", "/support/", "/privacy/", "/terms/",
-  "/blog/multidimensional-building-blocks-preschoolers/", "/blog/cleanup-and-storage-tips/", "/blog/holiday-toy-gifts-preschoolers/"];
+  "/blog/multidimensional-building-blocks-preschoolers/", "/blog/fine-motor-skills-building-blocks/", "/blog/holiday-toy-gifts-preschoolers/"];
+// Retired slugs that must stay reachable through a static redirect page.
+const movedRoutes = { "/blog/cleanup-and-storage-tips/": "/blog/fine-motor-skills-building-blocks/" };
 const localized = (locale, route) => locale === "en" ? route : `/${locale}${route}`;
 const output = path.join(root, "out");
 const englishOnlyRoutes = fs.readdirSync(path.join(root, "content/blog"))
@@ -68,6 +70,16 @@ for (const locale of locales) {
         assert((main.match(/<h2\b/g) ?? []).length >= 8, `${localPath}: complete seasonal sections`);
       }
     }
+  }
+}
+for (const [from, to] of Object.entries(movedRoutes)) {
+  for (const locale of locales) {
+    const fromPath = localized(locale, from), toPath = localized(locale, to);
+    const html = fs.readFileSync(path.join(output, fromPath, "index.html"), "utf8");
+    assert(html.includes(`http-equiv="refresh" content="0; url=${toPath}"`), `${fromPath}: meta refresh to ${toPath}`);
+    assert(html.includes(`<link rel="canonical" href="https://xrufy.com${toPath}"`), `${fromPath}: canonical points to new slug`);
+    assert(html.includes('name="robots" content="noindex'), `${fromPath}: redirect page is noindex`);
+    assert(!sitemap.includes(`https://xrufy.com${fromPath}<`), `${fromPath}: old slug must not be in the sitemap`);
   }
 }
 console.log(`${locales.length * routes.length + englishOnlyRoutes.length} pages passed: languages, reciprocal SEO links, canonicals, internal links, article schema and sitemap.`);

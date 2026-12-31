@@ -8,9 +8,9 @@ import { AMAZON_PRODUCT_URL, BRAND_EMAIL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about/", languages: languageAlternates("/about/") },
-  title: "About",
+  title: { absolute: "About XRUFY | Interlocking Building Blocks for Kids" },
   description:
-    "XRUFY is a preschool-first construction toy brand based in the United States. Open-ended interlocking building blocks for ages 3-8, designed for STEAM learning and sold on Amazon.com with fast shipping across North America.",
+    "Meet XRUFY, the preschool-first construction toy brand. Open-ended interlocking building blocks for ages 3–8, sold on Amazon.com and shipped across the US and Canada.",
 };
 
 const brandValues = [
