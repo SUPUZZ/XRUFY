@@ -1,6 +1,6 @@
 export const locales = ["en", "zh-Hant", "es", "ja", "de", "pt", "fr"] as const;
 export type Locale = typeof locales[number];
-export const translatedSlugs = ["multidimensional-building-blocks-preschoolers", "fine-motor-skills-building-blocks", "holiday-toy-gifts-preschoolers"] as const;
+export const translatedSlugs = ["multidimensional-building-blocks-preschoolers", "fine-motor-skills-building-blocks", "holiday-toy-gifts-preschoolers", "easter-basket-building-blocks"] as const;
 /** Retired blog slugs → current slug. Old URLs stay reachable via static redirect pages. */
 export const legacyBlogSlugRedirects: Record<string, string> = {
   "cleanup-and-storage-tips": "fine-motor-skills-building-blocks",

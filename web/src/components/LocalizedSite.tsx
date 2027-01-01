@@ -11,8 +11,8 @@ import { AMAZON_PRODUCT_URL, BRAND_EMAIL, GALLERY_IMAGES, PRODUCT_AGGREGATE_OFFE
 import { languageAlternates, localePath, ogLocales } from "@/lib/localization";
 import { getDictionary, translatedSlugs, type TranslatedLocale } from "@/lib/translations";
 
-const postCovers = ["/images/blog/multidimensional-building-blocks.webp", "/images/blog/life-scene.webp", "/images/blog/holiday-building-play.webp"];
-const postDates = ["2026-09-21", "2026-06-12", "2026-09-22"];
+const postCovers = ["/images/blog/multidimensional-building-blocks.webp", "/images/blog/life-scene.webp", "/images/blog/holiday-building-play.webp", "/images/blog/easter-building-play.webp"];
+const postDates = ["2026-09-21", "2026-06-12", "2026-09-22", "2027-01-01"];
 function contentFor(locale: TranslatedLocale, path: string) {
   const d = getDictionary(locale);
   const index = translatedSlugs.findIndex(slug => path === `/blog/${slug}/`);
@@ -31,7 +31,7 @@ export function localizedMetadata(locale: TranslatedLocale, path: string): Metad
     title: { absolute: page.title.includes("XRUFY") ? page.title : `${page.title} | XRUFY` }, description: page.description,
     alternates: { canonical: url, languages: languageAlternates(path) },
     keywords: "keywords" in page ? page.keywords : page.title,
-    openGraph: { title: page.title, description: page.description, url, siteName: "XRUFY", locale: ogLocales[locale], type: page.article ? "article" : "website", ...(page.article ? { publishedTime: postDates[page.index], modifiedTime: page.index === 2 ? postDates[page.index] : "2026-09-21" } : {}), images: [{ url: image, alt: imageAlt }] },
+    openGraph: { title: page.title, description: page.description, url, siteName: "XRUFY", locale: ogLocales[locale], type: page.article ? "article" : "website", ...(page.article ? { publishedTime: postDates[page.index], modifiedTime: postDates[page.index] } : {}), images: [{ url: image, alt: imageAlt }] },
     twitter: { card: "summary_large_image", title: page.title, description: page.description, images: [image] },
   };
 }
